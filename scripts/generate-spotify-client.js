@@ -28,6 +28,7 @@ function generateType(typeName, typeSchema) {
   writeFile(`${targetDirectory}/${typeName}.ts`, generatedCode);
 }
 
+//Import
 function getGeneratedCode(typeName, typeSchema) {
   const imports = new Set();
   const generatedType = getGeneratedType(typeSchema, imports);
@@ -53,6 +54,7 @@ function getGeneratedType(typeSchema, imports) {
     return referencedType;
   }
 
+  //Intersection
   if (Array.isArray(typeSchema.allOf) && typeSchema.allOf.length > 0) {
     const partTypes = [];
   
@@ -69,6 +71,7 @@ function getGeneratedType(typeSchema, imports) {
     return partTypes.join(" & ");
   }
 
+  //Union
   if (Array.isArray(typeSchema.oneOf) && typeSchema.oneOf.length > 0) {
     const partTypes = [];
   
@@ -96,7 +99,7 @@ function getGeneratedType(typeSchema, imports) {
       return "integer";
     case "string": {
       const values = typeSchema.enum;
-      
+      //Enumérations
       if (Array.isArray(values) && values.length > 0) {
         return values.map(value => JSON.stringify(value)).join(" | ");
       }
@@ -109,7 +112,7 @@ function getGeneratedType(typeSchema, imports) {
       if (typeSchema.items == null) {
         return "";
       }
-      
+      //Tableaux
       const itemType = getGeneratedType(typeSchema.items, imports);
       
       if (itemType === "") {
@@ -123,7 +126,7 @@ function getGeneratedType(typeSchema, imports) {
       if (properties == null) {
         return "";
       }
-      
+      //Champs requis
       const required = typeSchema.required ?? [];
       const lines = [];
       
