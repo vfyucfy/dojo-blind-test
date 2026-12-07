@@ -32,8 +32,6 @@ function getGeneratedCode(typeName, typeSchema) {
   const imports = new Set();
   const generatedType = getGeneratedType(typeSchema, imports);
 
-  imports.delete(typeName);
-
   const importLines = [];
   for (const importedType of imports) {
     importLines.push(`import { ${importedType} } from "./${importedType}";`);
