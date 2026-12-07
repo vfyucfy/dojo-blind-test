@@ -96,8 +96,15 @@ function getGeneratedType(typeSchema, imports) {
       return "number";
     case "integer":
       return "integer";
-    case "string":
+    case "string": {
+      const values = typeSchema.enum;
+      
+      if (Array.isArray(values) && values.length > 0) {
+        return values.map(value => JSON.stringify(value)).join(" | ");
+      }
+      
       return "string";
+    }
     case "boolean":
       return "boolean";
     case "array":

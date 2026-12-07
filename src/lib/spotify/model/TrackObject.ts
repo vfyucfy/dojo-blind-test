@@ -23,7 +23,7 @@ export type TrackObject = {
   popularity?: integer;
   preview_url?: string;
   track_number?: integer;
-  type?: string;
+  type?: "track";
   uri?: string;
   is_local?: boolean;
 };
