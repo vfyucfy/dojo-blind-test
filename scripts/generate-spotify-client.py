@@ -39,10 +39,18 @@ def get_generated_type(type_schema):
     
     # TO DO: Generate typescript code from schema
     match schema_type:
-        case "number" | "integer" | "string" | "boolean" | "array" | "object":
-            return ""
-        case _:
-            return ""
+        case "number":
+            return "number"
+        case "integer":
+            return "integer"
+        case "string":
+            return "string"
+        case "boolean":
+            return "boolean"
+        case "array":
+            return "array"
+        case "object":
+            return "object"
 
 
 # Run the generation script
